@@ -42,7 +42,7 @@ get_coordinates(int *row, int *col)
 		return -1;
 	}
 
-	if(place > 9 || place < 0) {
+	if(place > 9 || place < 1) {
 		return -1;
 	}
 
