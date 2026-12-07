@@ -12,6 +12,7 @@
 static void print_board(char board[3][3]);
 static int get_coordinates(int *row, int *col);
 static int check_win(char board[3][3]);
+static void error(char *);
 
 void
 print_board(char board[3][3]) {
@@ -98,6 +99,13 @@ check_win(char board[3][3])
 	return -1; /* return -1 if nobody won yet */
 }
 
+void
+error(char *str)
+{
+	printf("%s\n", str);
+	sleep(2);
+}
+
 int
 main(void) 
 {	
@@ -125,14 +133,12 @@ main(void)
 
 		printf("%c: ", player); /* so they would know whos turn it is */
 		if(get_coordinates(&row, &col) < 0) {
-			printf("error: invalid input\n");
-			sleep(2);
+			error("error: invalid input");
 			continue;
 		}
 
 		if(board[row][col] == 'O' || board[row][col] == 'X') {
-			printf("error: place already taken!!\n");
-			sleep(2);
+			error("error: place already taken!!");
 			continue;
 		} else {
 			board[row][col] = player;	
