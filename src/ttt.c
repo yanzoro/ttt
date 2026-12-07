@@ -6,7 +6,6 @@
 
 #define _POSIX_C_SOURCE 200809L
 #include <stdio.h>
-#include <unistd.h>
 
 /* function declerations */
 static void print_board(char board[3][3]);
@@ -102,8 +101,10 @@ check_win(char board[3][3])
 void
 error(char *str)
 {
-	printf("%s\n", str);
-	sleep(2);
+	printf("%s\npress ENTER to continue.\n", str);
+	getchar();
+	/* avoid what they accidentally type before pressing ENTER to stay in input buffer */
+	fflush(stdin); 
 }
 
 int
