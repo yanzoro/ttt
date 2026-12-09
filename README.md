@@ -4,7 +4,6 @@ small tic-tac-toe implementation written in c
 
 ## requirements
 
-* a unix-like system (linux, freebsd, etc.)
 * a compiler that supports C89 or above
 * the make utility
 
