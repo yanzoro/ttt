@@ -28,7 +28,7 @@ print_board(char board[3][3]) {
 int
 get_coordinates(int *row, int *col) 
 {
-	int place;
+	int place = 0;
 	char input[100];
 
 	printf("enter where you want to place: ");
